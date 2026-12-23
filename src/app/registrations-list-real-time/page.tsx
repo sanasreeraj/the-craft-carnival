@@ -13,7 +13,7 @@ import {
   Radio,
   AlertCircle,
 } from "lucide-react";
-import { CARNIVAL_INFO, CRAFT_BOOTHS } from "@/lib/carnival-data";
+import { CRAFT_BOOTHS, calculateTotalFee } from "@/lib/carnival-data";
 
 interface RegistrationRow {
   id: number;
@@ -99,7 +99,10 @@ export default function RegistrationsLivePage() {
       (sum, r) => sum + (Array.isArray(r.interests) ? r.interests.length : 0),
       0
     );
-    const totalFee = totalPasses * CARNIVAL_INFO.pricePerCraft;
+    const totalFee = filtered.reduce(
+      (sum, r) => sum + calculateTotalFee(Array.isArray(r.interests) ? r.interests : []),
+      0
+    );
     return { totalRegistrations, totalPasses, totalFee };
   }, [filtered]);
 
@@ -114,7 +117,7 @@ export default function RegistrationsLivePage() {
       "Registered At",
     ];
     const rows = filtered.map((r) => {
-      const fee = (r.interests?.length ?? 0) * CARNIVAL_INFO.pricePerCraft;
+      const fee = calculateTotalFee(r.interests ?? []);
       const crafts = (r.interests ?? []).join(" | ");
       return [
         r.ticket_code,
@@ -324,8 +327,7 @@ export default function RegistrationsLivePage() {
                 </thead>
                 <tbody className="divide-y divide-[#1A2238]/15">
                   {filtered.map((row) => {
-                    const fee =
-                      (row.interests?.length ?? 0) * CARNIVAL_INFO.pricePerCraft;
+                    const fee = calculateTotalFee(row.interests ?? []);
                     return (
                       <tr
                         key={row.id}

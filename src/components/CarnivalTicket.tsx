@@ -12,7 +12,7 @@ import {
   RotateCcw,
   CheckCircle2,
 } from "lucide-react";
-import { CARNIVAL_INFO } from "@/lib/carnival-data";
+import { CARNIVAL_INFO, calculateTotalFee } from "@/lib/carnival-data";
 
 export interface TicketData {
   ticket_code: string;
@@ -264,7 +264,7 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   ctx.lineTo(cardX + cardW - 44, cardY + headerH + 315);
   ctx.stroke();
 
-  const totalFee = ticket.interests.length * CARNIVAL_INFO.pricePerCraft;
+  const totalFee = calculateTotalFee(ticket.interests);
   const formattedTotal = `₹${totalFee.toLocaleString("en-IN")}`;
 
   ctx.fillStyle = "rgba(26, 34, 56, 0.78)";
@@ -278,7 +278,7 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   ctx.fillStyle = "rgba(26, 34, 56, 0.75)";
   ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText(
-    `(${ticket.interests.length} × ₹${CARNIVAL_INFO.pricePerCraft})`,
+    `(${ticket.interests.length} ${ticket.interests.length === 1 ? "craft" : "crafts"})`,
     stubCenterX,
     cardY + headerH + 298
   );
@@ -320,7 +320,7 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
     }
   };
 
-  const totalFee = ticket.interests.length * CARNIVAL_INFO.pricePerCraft;
+  const totalFee = calculateTotalFee(ticket.interests);
   const formattedTotal = `₹${totalFee.toLocaleString("en-IN")}`;
 
   const whatsappMessage = [
@@ -330,7 +330,7 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
     `*Age:* ${ticket.age}`,
     `*Contact:* ${ticket.contact}`,
     `*Interested In:* ${ticket.interests.join(", ")}`,
-    `*Total Fee:* ${formattedTotal} (${ticket.interests.length} x ₹${CARNIVAL_INFO.pricePerCraft})`,
+    `*Total Fee:* ${formattedTotal} (${ticket.interests.length} ${ticket.interests.length === 1 ? "craft" : "crafts"})`,
     `*Dates:* ${CARNIVAL_INFO.dates} (${CARNIVAL_INFO.time})`,
     `*Venue:* ${CARNIVAL_INFO.location}`,
   ].join("\n");
@@ -451,7 +451,8 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
                   {formattedTotal}
                 </span>
                 <span className="text-[11px] font-bold text-[#1A2238]/75 block">
-                  ({ticket.interests.length} × ₹{CARNIVAL_INFO.pricePerCraft})
+                  ({ticket.interests.length}{" "}
+                  {ticket.interests.length === 1 ? "craft" : "crafts"})
                 </span>
               </div>
 

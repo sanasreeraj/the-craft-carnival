@@ -1,6 +1,6 @@
 import { connection, NextResponse } from "next/server";
 import { getRegistrations } from "@/lib/db";
-import { CARNIVAL_INFO } from "@/lib/carnival-data";
+import { calculateTotalFee } from "@/lib/carnival-data";
 
 export async function GET() {
   await connection();
@@ -10,7 +10,10 @@ export async function GET() {
       (sum, r) => sum + (Array.isArray(r.interests) ? r.interests.length : 0),
       0
     );
-    const totalRevenue = totalPasses * CARNIVAL_INFO.pricePerCraft;
+    const totalRevenue = registrations.reduce(
+      (sum, r) => sum + calculateTotalFee(Array.isArray(r.interests) ? r.interests : []),
+      0
+    );
 
     return NextResponse.json(
       {

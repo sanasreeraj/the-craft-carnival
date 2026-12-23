@@ -339,8 +339,8 @@ export default function HomePage() {
                     </div>
 
                     <div className="pt-3 border-t-2 border-dashed border-[#1A2238]/20 flex items-center justify-between">
-                      <span className="text-xs font-extrabold uppercase tracking-wider text-[#2A7B76]">
-                        ★ Hands-On Session
+                      <span className="px-2.5 py-0.5 rounded-md bg-[#E8A838] text-[#1A2238] border-2 border-[#1A2238] text-xs font-extrabold">
+                        ₹{booth.price}
                       </span>
                       <Link
                         href={`/apply?craft=${encodeURIComponent(

@@ -14,7 +14,7 @@
 | **Hosts** | Potnuru Krutika & Tangudu Tanisha |
 | **Venue** | Maharani Peta, Jeypore - 764001 |
 | **Ages** | 12+ |
-| **Price** | ₹500 each |
+| **Price** | ₹350 – ₹500 |
 | **Contact** | +91 9438765520 |
 
 ---

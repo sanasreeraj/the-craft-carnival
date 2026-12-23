@@ -12,7 +12,11 @@ import {
   AlertCircle,
   Loader2,
 } from "lucide-react";
-import { CARNIVAL_INFO, CRAFT_BOOTHS } from "@/lib/carnival-data";
+import {
+  CARNIVAL_INFO,
+  CRAFT_BOOTHS,
+  calculateTotalFee,
+} from "@/lib/carnival-data";
 import { CarnivalTicket, TicketData } from "@/components/CarnivalTicket";
 import {
   DieCutSticker,
@@ -307,6 +311,9 @@ function ApplyFormInner() {
                         <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#2A7B76]">
                           {booth.boothNumber} • {booth.sticker}
                         </span>
+                        <span className="px-2 py-0.5 rounded bg-[#E8A838] text-[#1A2238] border border-[#1A2238] text-[11px] font-extrabold">
+                          ₹{booth.price}
+                        </span>
                       </div>
 
                       <span className="font-display text-lg text-[#1A2238] leading-snug pr-12">
@@ -343,10 +350,11 @@ function ApplyFormInner() {
                 <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#E8A838]/30 border-2 border-[#1A2238] text-xs font-extrabold text-[#1A2238]">
                   <span>Total Fee:</span>
                   <span className="text-sm text-[#C82333]">
-                    ₹{(interests.length * CARNIVAL_INFO.pricePerCraft).toLocaleString("en-IN")}
+                    ₹{calculateTotalFee(interests).toLocaleString("en-IN")}
                   </span>
                   <span className="text-[#1A2238]/70 font-bold">
-                    ({interests.length} × ₹{CARNIVAL_INFO.pricePerCraft})
+                    ({interests.length}{" "}
+                    {interests.length === 1 ? "craft" : "crafts"})
                   </span>
                 </div>
                 <p className="text-xs text-[#1A2238]/80 font-semibold flex items-center gap-1.5">
