@@ -1,7 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { toPng } from "html-to-image";
+import { useState } from "react";
 import {
   Download,
   MessageCircle,
@@ -27,40 +26,306 @@ interface CarnivalTicketProps {
   onReset: () => void;
 }
 
+function drawRoundedRect(
+  ctx: CanvasRenderingContext2D,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  r: number
+) {
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.lineTo(x + w - r, y);
+  ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+  ctx.lineTo(x + w, y + h - r);
+  ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+  ctx.lineTo(x + r, y + h);
+  ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+  ctx.lineTo(x, y + r);
+  ctx.quadraticCurveTo(x, y, x + r, y);
+  ctx.closePath();
+}
+
+function wrapText(
+  ctx: CanvasRenderingContext2D,
+  text: string,
+  x: number,
+  y: number,
+  maxWidth: number,
+  lineHeight: number
+): number {
+  const words = text.split(" ");
+  let line = "";
+  let currentY = y;
+
+  for (let i = 0; i < words.length; i++) {
+    const testLine = line + words[i] + " ";
+    if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+      ctx.fillText(line.trim(), x, currentY);
+      line = words[i] + " ";
+      currentY += lineHeight;
+    } else {
+      line = testLine;
+    }
+  }
+  if (line.trim()) {
+    ctx.fillText(line.trim(), x, currentY);
+  }
+  return currentY;
+}
+
+async function renderTicketToPng(ticket: TicketData): Promise<string> {
+  if (typeof document !== "undefined" && document.fonts?.ready) {
+    await document.fonts.ready;
+  }
+
+  const width = 1400;
+  const height = 740;
+  const canvas = document.createElement("canvas");
+  canvas.width = width;
+  canvas.height = height;
+  const ctx = canvas.getContext("2d");
+  if (!ctx) {
+    throw new Error("Canvas 2D context unavailable");
+  }
+
+  // Outer cream margin
+  ctx.fillStyle = "#FFF8E7";
+  ctx.fillRect(0, 0, width, height);
+
+  const cardX = 36;
+  const cardY = 36;
+  const cardW = width - 72;
+  const cardH = height - 72;
+  const stubX = cardX + Math.round(cardW * 0.68);
+
+  // Hard ink drop shadow
+  ctx.fillStyle = "#231815";
+  drawRoundedRect(ctx, cardX + 12, cardY + 12, cardW, cardH, 32);
+  ctx.fill();
+
+  // Main card background
+  ctx.fillStyle = "#FFFDF7";
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+  ctx.fill();
+
+  // Clip inside rounded card
+  ctx.save();
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+  ctx.clip();
+
+  // Top crimson banner
+  const headerH = 112;
+  ctx.fillStyle = "#B22222";
+  ctx.fillRect(cardX, cardY, cardW, headerH);
+
+  // Header bottom border
+  ctx.fillStyle = "#231815";
+  ctx.fillRect(cardX, cardY + headerH - 4, cardW, 4);
+
+  // Header title
+  ctx.fillStyle = "#FFF8E7";
+  ctx.font = 'bold 44px "Rye", Georgia, serif';
+  ctx.textBaseline = "middle";
+  ctx.fillText(CARNIVAL_INFO.title.toUpperCase(), cardX + 44, cardY + headerH / 2);
+
+  // "ADMIT ONE" gold pill
+  const pillW = 190;
+  const pillH = 48;
+  const pillX = cardX + cardW - pillW - 40;
+  const pillY = cardY + (headerH - pillH) / 2;
+  ctx.fillStyle = "#E6A817";
+  drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 24);
+  ctx.fill();
+  ctx.lineWidth = 3;
+  ctx.strokeStyle = "#231815";
+  ctx.stroke();
+
+  ctx.fillStyle = "#231815";
+  ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.textAlign = "center";
+  ctx.fillText("ADMIT ONE", pillX + pillW / 2, pillY + pillH / 2 + 1);
+  ctx.textAlign = "left";
+
+  // Right gold stub background
+  ctx.fillStyle = "#E6A817";
+  ctx.fillRect(stubX, cardY + headerH, cardX + cardW - stubX, cardH - headerH);
+
+  // Dashed vertical divider
+  ctx.save();
+  ctx.strokeStyle = "#231815";
+  ctx.lineWidth = 4;
+  ctx.setLineDash([12, 10]);
+  ctx.beginPath();
+  ctx.moveTo(stubX, cardY + headerH);
+  ctx.lineTo(stubX, cardY + cardH);
+  ctx.stroke();
+  ctx.restore();
+
+  // Left body content
+  const bodyX = cardX + 44;
+  const bodyMaxW = stubX - bodyX - 40;
+
+  // Guest Artist label
+  ctx.fillStyle = "#B22222";
+  ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("GUEST ARTIST", bodyX, cardY + headerH + 44);
+
+  // Attendee Name
+  ctx.fillStyle = "#231815";
+  ctx.font = 'bold 46px "Rye", Georgia, serif';
+  ctx.fillText(ticket.name, bodyX, cardY + headerH + 92, bodyMaxW);
+
+  // Age & Contact
+  ctx.fillStyle = "#231815";
+  ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(
+    `Age: ${ticket.age} yrs   •   Contact: ${ticket.contact}`,
+    bodyX,
+    cardY + headerH + 138,
+    bodyMaxW
+  );
+
+  // Divider line
+  ctx.save();
+  ctx.strokeStyle = "rgba(35, 24, 21, 0.25)";
+  ctx.lineWidth = 2;
+  ctx.setLineDash([8, 6]);
+  ctx.beginPath();
+  ctx.moveTo(bodyX, cardY + headerH + 168);
+  ctx.lineTo(stubX - 40, cardY + headerH + 168);
+  ctx.stroke();
+  ctx.restore();
+
+  // Selected Craft Booths
+  ctx.fillStyle = "#B22222";
+  ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("SELECTED CRAFT BOOTHS", bodyX, cardY + headerH + 206);
+
+  // Draw craft pills wrapping across lines
+  let chipX = bodyX;
+  let chipY = cardY + headerH + 230;
+  ctx.font = '700 19px "Plus Jakarta Sans", Arial, sans-serif';
+
+  for (const craft of ticket.interests) {
+    const label = `★ ${craft}`;
+    const textW = ctx.measureText(label).width;
+    const chipW = textW + 34;
+    const chipH = 42;
+
+    if (chipX + chipW > stubX - 36) {
+      chipX = bodyX;
+      chipY += 54;
+    }
+
+    ctx.fillStyle = "#F5E6C4";
+    drawRoundedRect(ctx, chipX, chipY, chipW, chipH, 21);
+    ctx.fill();
+    ctx.lineWidth = 2.5;
+    ctx.strokeStyle = "#231815";
+    ctx.stroke();
+
+    ctx.fillStyle = "#231815";
+    ctx.fillText(label, chipX + 17, chipY + chipH / 2 + 1);
+    chipX += chipW + 14;
+  }
+
+  // Schedule & Venue at bottom of left body
+  const footerY = cardY + cardH - 104;
+  ctx.fillStyle = "#231815";
+  ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(
+    `Dates: ${CARNIVAL_INFO.dates}   •   Time: ${CARNIVAL_INFO.time}`,
+    bodyX,
+    footerY
+  );
+  ctx.font = '600 19px "Plus Jakarta Sans", Arial, sans-serif';
+  wrapText(
+    ctx,
+    `Venue: ${CARNIVAL_INFO.location}`,
+    bodyX,
+    footerY + 38,
+    bodyMaxW,
+    26
+  );
+
+  // Right Stub Content
+  const stubCenterX = stubX + (cardX + cardW - stubX) / 2;
+  ctx.textAlign = "center";
+
+  ctx.fillStyle = "rgba(35, 24, 21, 0.78)";
+  ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("TICKET NO.", stubCenterX, cardY + headerH + 74);
+
+  ctx.fillStyle = "#231815";
+  ctx.font = 'bold 42px "Rye", Georgia, serif';
+  ctx.fillText(ticket.ticket_code, stubCenterX, cardY + headerH + 122);
+
+  // Fee box lines
+  ctx.strokeStyle = "rgba(35, 24, 21, 0.35)";
+  ctx.lineWidth = 2.5;
+  ctx.beginPath();
+  ctx.moveTo(stubX + 44, cardY + headerH + 185);
+  ctx.lineTo(cardX + cardW - 44, cardY + headerH + 185);
+  ctx.moveTo(stubX + 44, cardY + headerH + 315);
+  ctx.lineTo(cardX + cardW - 44, cardY + headerH + 315);
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(35, 24, 21, 0.78)";
+  ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("WORKSHOP FEE", stubCenterX, cardY + headerH + 225);
+
+  ctx.fillStyle = "#B22222";
+  ctx.font = 'bold 38px "Rye", Georgia, serif';
+  ctx.fillText(CARNIVAL_INFO.price, stubCenterX, cardY + headerH + 275);
+
+  ctx.fillStyle = "#231815";
+  ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("Hosted by", stubCenterX, cardY + headerH + 385);
+  ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText("Potnuru Krutika &", stubCenterX, cardY + headerH + 416);
+  ctx.fillText("Tangudu Tanisha", stubCenterX, cardY + headerH + 444);
+
+  ctx.restore();
+
+  // Outer crisp border
+  ctx.lineWidth = 6;
+  ctx.strokeStyle = "#231815";
+  drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
+  ctx.stroke();
+
+  return canvas.toDataURL("image/png");
+}
+
 export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
-  const ticketRef = useRef<HTMLDivElement>(null);
   const [downloading, setDownloading] = useState(false);
 
   const handleDownloadPng = async () => {
-    if (!ticketRef.current) return;
     setDownloading(true);
     try {
-      const dataUrl = await toPng(ticketRef.current, {
-        cacheBust: true,
-        pixelRatio: 2,
-        backgroundColor: "#FFF8E7",
-      });
+      const dataUrl = await renderTicketToPng(ticket);
       const link = document.createElement("a");
       link.download = `craft-carnival-ticket-${ticket.ticket_code}.png`;
       link.href = dataUrl;
       link.click();
     } catch (err) {
       console.error("Failed to generate ticket image:", err);
-      alert("Could not export ticket image. You can take a screenshot or use Print.");
+      alert("Could not export ticket image. Please try again.");
     } finally {
       setDownloading(false);
     }
   };
 
   const whatsappMessage = [
-    `🎪 *The Craft Carnival — Registration*`,
-    `🎟️ *Ticket Code:* ${ticket.ticket_code}`,
-    `👤 *Name:* ${ticket.name}`,
-    `🎂 *Age:* ${ticket.age}`,
-    `📞 *Contact:* ${ticket.contact}`,
-    `🎨 *Interested In:* ${ticket.interests.join(", ")}`,
-    `📅 *Dates:* ${CARNIVAL_INFO.dates} (${CARNIVAL_INFO.time})`,
-    `📍 *Venue:* ${CARNIVAL_INFO.location}`,
+    `*The Craft Carnival — Registration*`,
+    `*Ticket Code:* ${ticket.ticket_code}`,
+    `*Name:* ${ticket.name}`,
+    `*Age:* ${ticket.age}`,
+    `*Contact:* ${ticket.contact}`,
+    `*Interested In:* ${ticket.interests.join(", ")}`,
+    `*Dates:* ${CARNIVAL_INFO.dates} (${CARNIVAL_INFO.time})`,
+    `*Venue:* ${CARNIVAL_INFO.location}`,
   ].join("\n");
 
   const whatsappUrl = `https://wa.me/${CARNIVAL_INFO.whatsappNumber}?text=${encodeURIComponent(
@@ -83,12 +348,9 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
         </p>
       </div>
 
-      {/* EXPORTABLE TICKET CARD */}
+      {/* ON-SCREEN TICKET CARD */}
       <div className="p-2 sm:p-4 flex justify-center">
-        <div
-          ref={ticketRef}
-          className="w-full max-w-2xl rounded-3xl border-[4px] border-[#231815] bg-[#FFF8E7] shadow-[8px_8px_0_#231815] overflow-hidden"
-        >
+        <div className="w-full max-w-2xl rounded-3xl border-[4px] border-[#231815] bg-[#FFF8E7] shadow-[8px_8px_0_#231815] overflow-hidden">
           {/* Ticket Top Awning */}
           <div className="bg-[#B22222] text-[#FFF8E7] px-6 py-4 border-b-[3px] border-[#231815] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
