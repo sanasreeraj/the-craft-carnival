@@ -39,3 +39,13 @@ export async function getRegistrationCount(): Promise<number> {
   const rows = await sql`SELECT COUNT(*)::int AS count FROM registrations`;
   return (rows[0]?.count as number) ?? 0;
 }
+
+export async function getRegistrations(): Promise<RegistrationRecord[]> {
+  const sql = neon(getDatabaseUrl());
+  const rows = await sql`
+    SELECT id, ticket_code, name, age, contact, interests, created_at
+    FROM registrations
+    ORDER BY created_at DESC
+  `;
+  return rows as RegistrationRecord[];
+}
