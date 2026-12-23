@@ -65,12 +65,12 @@ function ApplyFormInner() {
       setError("Please enter your full name.");
       return;
     }
-    if (!Number.isInteger(parsedAge) || parsedAge < 12) {
-      setError("The Craft Carnival is open for ages 12 and above.");
+    if (!Number.isInteger(parsedAge) || parsedAge < 12 || parsedAge > 99) {
+      setError("Please enter a valid 2-digit age (12–99).");
       return;
     }
-    if (!contact.trim() || contact.replace(/\D/g, "").length < 8) {
-      setError("Please enter a valid phone or WhatsApp number.");
+    if (contact.length !== 10) {
+      setError("Please enter a valid 10-digit mobile number after +91.");
       return;
     }
     if (interests.length === 0) {
@@ -86,7 +86,7 @@ function ApplyFormInner() {
         body: JSON.stringify({
           name: name.trim(),
           age: parsedAge,
-          contact: contact.trim(),
+          contact: `+91 ${contact}`,
           interests,
         }),
       });
@@ -219,16 +219,18 @@ function ApplyFormInner() {
                   htmlFor="age"
                   className="block text-xs font-extrabold uppercase tracking-widest text-[#1A2238]"
                 >
-                  Age (12+) <span className="text-[#C82333]">*</span>
+                  Age (12–99) <span className="text-[#C82333]">*</span>
                 </label>
                 <input
                   id="age"
-                  type="number"
-                  min={12}
-                  max={120}
+                  type="text"
+                  inputMode="numeric"
+                  maxLength={2}
                   required
                   value={age}
-                  onChange={(e) => setAge(e.target.value)}
+                  onChange={(e) =>
+                    setAge(e.target.value.replace(/\D/g, "").slice(0, 2))
+                  }
                   placeholder="e.g. 16"
                   className="w-full px-4 py-3 rounded-xl bg-[#FDF6E7] border-[2.5px] border-[#1A2238] text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#E8A838]"
                 />
@@ -241,15 +243,24 @@ function ApplyFormInner() {
                 >
                   Contact / WhatsApp <span className="text-[#C82333]">*</span>
                 </label>
-                <input
-                  id="contact"
-                  type="tel"
-                  required
-                  value={contact}
-                  onChange={(e) => setContact(e.target.value)}
-                  placeholder="e.g. +91 9876543210"
-                  className="w-full px-4 py-3 rounded-xl bg-[#FDF6E7] border-[2.5px] border-[#1A2238] text-base font-semibold focus:outline-none focus:ring-2 focus:ring-[#E8A838]"
-                />
+                <div className="flex items-stretch rounded-xl border-[2.5px] border-[#1A2238] bg-[#FDF6E7] overflow-hidden focus-within:ring-2 focus-within:ring-[#E8A838]">
+                  <span className="px-3.5 py-3 bg-[#E8A838] text-[#1A2238] font-extrabold text-base border-r-[2.5px] border-[#1A2238] select-none flex items-center">
+                    +91
+                  </span>
+                  <input
+                    id="contact"
+                    type="tel"
+                    inputMode="numeric"
+                    maxLength={10}
+                    required
+                    value={contact}
+                    onChange={(e) =>
+                      setContact(e.target.value.replace(/\D/g, "").slice(0, 10))
+                    }
+                    placeholder="9876543210"
+                    className="w-full px-3.5 py-3 bg-transparent text-base font-semibold focus:outline-none"
+                  />
+                </div>
               </div>
             </div>
 

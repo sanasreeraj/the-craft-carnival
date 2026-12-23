@@ -36,20 +36,21 @@ export async function POST(request: Request) {
       );
     }
 
-    if (!Number.isInteger(age) || age < 12 || age > 120) {
+    if (!Number.isInteger(age) || age < 12 || age > 99) {
       return NextResponse.json(
-        { error: "Workshop is open for ages 12 and above." },
+        { error: "Please enter a valid 2-digit age (12–99)." },
         { status: 400 }
       );
     }
 
-    const digitsOnly = contact.replace(/\D/g, "");
-    if (!contact || digitsOnly.length < 8 || contact.length > 40) {
+    const match = contact.match(/^\+91\s*(\d{10})$/);
+    if (!match) {
       return NextResponse.json(
-        { error: "Please enter a valid phone or WhatsApp number." },
+        { error: "Please enter a valid 10-digit mobile number with +91." },
         { status: 400 }
       );
     }
+    const normalizedContact = `+91 ${match[1]}`;
 
     const interests = rawInterests
       .filter((item): item is string => typeof item === "string")
@@ -70,7 +71,7 @@ export async function POST(request: Request) {
           ticketCode,
           name,
           age,
-          contact,
+          contact: normalizedContact,
           interests,
         });
         return NextResponse.json({ success: true, registration }, { status: 201 });
