@@ -7,25 +7,27 @@
 }
 
 :root {
-  --carnival-cream: #FFF8E7;
-  --carnival-parchment: #F5E6C4;
-  --carnival-crimson: #B22222;
-  --carnival-crimson-dark: #8B1515;
-  --carnival-gold: #E6A817;
-  --carnival-gold-light: #F7CA4D;
-  --carnival-teal: #1F6E78;
-  --carnival-ink: #231815;
+  --carnival-parchment: #FDF6E7;
+  --carnival-paper: #FFFDF7;
+  --carnival-crimson: #C82333;
+  --carnival-gold: #E8A838;
+  --carnival-teal: #2A7B76;
+  --carnival-navy: #1A2238;
 }
 
 body {
-  background-color: var(--carnival-cream);
-  background-image:
-    radial-gradient(circle at 18% 12%, rgba(230, 168, 23, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 85% 28%, rgba(178, 34, 34, 0.08) 0%, transparent 42%),
-    radial-gradient(#23181512 1px, transparent 1px);
-  background-size: 100% 100%, 100% 100%, 24px 24px;
-  color: var(--carnival-ink);
+  background-color: var(--carnival-parchment);
+  color: var(--carnival-navy);
   font-family: var(--font-sans), sans-serif;
+}
+
+/* Tactile Paper-Grain & Halftone Texture */
+.paper-grain {
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(232, 168, 56, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 25%, rgba(200, 35, 51, 0.08) 0%, transparent 45%),
+    radial-gradient(rgba(26, 34, 56, 0.07) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 22px 22px;
 }
 
 .font-display {
@@ -36,83 +38,132 @@ body {
   font-family: var(--font-serif), Georgia, serif;
 }
 
-/* Vintage Tent Awning Stripes */
-.carnival-stripes {
+/* Striped Carnival Tent Awning */
+.carnival-awning {
   background: repeating-linear-gradient(
     90deg,
-    #B22222 0px,
-    #B22222 32px,
-    #FFF8E7 32px,
-    #FFF8E7 64px
+    #C82333 0px,
+    #C82333 34px,
+    #FDF6E7 34px,
+    #FDF6E7 68px
+  );
+}
+
+.carnival-awning-sm {
+  background: repeating-linear-gradient(
+    90deg,
+    #C82333 0px,
+    #C82333 20px,
+    #FDF6E7 20px,
+    #FDF6E7 40px
   );
 }
 
 .carnival-stripes-thin {
   background: repeating-linear-gradient(
     90deg,
-    #B22222 0px,
-    #B22222 18px,
-    #E6A817 18px,
-    #E6A817 22px,
-    #FFF8E7 22px,
-    #FFF8E7 40px,
-    #E6A817 40px,
-    #E6A817 44px
+    #C82333 0px,
+    #C82333 18px,
+    #E8A838 18px,
+    #E8A838 22px,
+    #FDF6E7 22px,
+    #FDF6E7 40px,
+    #E8A838 40px,
+    #E8A838 44px
   );
 }
 
 /* Scalloped Tent Valance Edge */
-.carnival-scallop {
-  background-image: radial-gradient(circle at 16px 0, #FFF8E7 16px, transparent 17px);
-  background-size: 32px 18px;
+.tent-scallops {
+  height: 16px;
+  width: 100%;
+  background-image:
+    radial-gradient(circle at 17px 0px, #C82333 16px, transparent 17px),
+    radial-gradient(circle at 51px 0px, #FDF6E7 16px, transparent 17px);
+  background-size: 68px 18px;
   background-repeat: repeat-x;
+  filter: drop-shadow(0 3px 0 #1A2238);
 }
 
-/* Hard Vintage Print Shadow */
+/* Vintage Offset Print Card */
 .carnival-card {
   background-color: #FFFDF7;
-  border: 3px solid #231815;
-  box-shadow: 6px 6px 0px #231815;
+  border: 3px solid #1A2238;
+  box-shadow: 6px 6px 0px #1A2238;
 }
 
-.carnival-card-gold {
-  background-color: #FFFDF7;
-  border: 3px solid #231815;
-  box-shadow: 6px 6px 0px #B22222;
+/* Perforated Ticket CTA Button */
+.ticket-btn {
+  position: relative;
+  border: 3px solid #1A2238;
+  box-shadow: 5px 5px 0px #1A2238;
+  transition: transform 0.14s ease, box-shadow 0.14s ease;
 }
 
-.carnival-btn {
-  border: 3px solid #231815;
-  box-shadow: 4px 4px 0px #231815;
-  transition: transform 0.15s ease, box-shadow 0.15s ease;
+.ticket-btn::before,
+.ticket-btn::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 9999px;
+  background-color: #FDF6E7;
+  border: 2.5px solid #1A2238;
 }
 
-.carnival-btn:hover {
+.ticket-btn::before {
+  left: -7px;
+}
+
+.ticket-btn::after {
+  right: -7px;
+}
+
+.ticket-btn:hover {
   transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #231815;
+  box-shadow: 7px 7px 0px #1A2238;
 }
 
-.carnival-btn:active {
-  transform: translate(2px, 2px);
-  box-shadow: 2px 2px 0px #231815;
+.ticket-btn:active {
+  transform: translate(3px, 3px);
+  box-shadow: 2px 2px 0px #1A2238;
 }
 
-/* Marquee Lightbulb Shimmer */
-@keyframes marqueePulse {
+/* Chase-Light Marquee Bulbs */
+@keyframes marqueeChase {
   0%, 100% {
-    opacity: 1;
-    box-shadow: 0 0 10px 2px rgba(247, 202, 77, 0.9);
+    background-color: #FFF8D6;
+    box-shadow: 0 0 12px 3px rgba(232, 168, 56, 0.95);
+    transform: scale(1.08);
   }
   50% {
-    opacity: 0.45;
-    box-shadow: 0 0 3px 0px rgba(247, 202, 77, 0.3);
+    background-color: #B87B14;
+    box-shadow: 0 0 2px 0px rgba(232, 168, 56, 0.25);
+    transform: scale(0.92);
   }
 }
 
-.marquee-bulb {
-  animation: marqueePulse 1.6s infinite ease-in-out;
+.marquee-bulb-a {
+  animation: marqueeChase 1.2s infinite ease-in-out;
 }
 
-.marquee-bulb-alt {
-  animation: marqueePulse 1.6s infinite ease-in-out 0.8s;
+.marquee-bulb-b {
+  animation: marqueeChase 1.2s infinite ease-in-out 0.6s;
+}
+
+/* Gentle Bunting Sway */
+@keyframes buntingSway {
+  0%, 100% {
+    transform: rotate(-1.2deg);
+  }
+  50% {
+    transform: rotate(1.2deg);
+  }
+}
+
+.bunting-sway {
+  animation: buntingSway 4.5s ease-in-out infinite;
+  transform-origin: top center;
 }

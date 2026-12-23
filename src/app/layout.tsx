@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Rye, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Rye, Fraunces, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import { CarnivalHeader } from "@/components/CarnivalHeader";
 import { CarnivalFooter } from "@/components/CarnivalFooter";
@@ -10,14 +10,14 @@ const rye = Rye({
   subsets: ["latin"],
 });
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   weight: ["600", "700", "800"],
   variable: "--font-serif",
   subsets: ["latin"],
 });
 
 const jakarta = Plus_Jakarta_Sans({
-  weight: ["400", "500", "600", "700"],
+  weight: ["400", "500", "600", "700", "800"],
   variable: "--font-sans",
   subsets: ["latin"],
 });
@@ -37,11 +37,11 @@ export default function RootLayout({
     <html
       lang="en"
       data-scroll-behavior="smooth"
-      className={`${rye.variable} ${playfair.variable} ${jakarta.variable} h-full antialiased scroll-smooth`}
+      className={`${rye.variable} ${fraunces.variable} ${jakarta.variable} h-full antialiased scroll-smooth`}
     >
-      <body className="min-h-full flex flex-col bg-[#FFF8E7] text-[#231815] selection:bg-[#E6A817] selection:text-[#231815]">
+      <body className="min-h-full flex flex-col bg-[#FDF6E7] text-[#1A2238] selection:bg-[#E8A838] selection:text-[#1A2238] paper-grain">
         <CarnivalHeader />
-        <main className="flex-1">{children}</main>
+        <main className="flex-1 relative overflow-x-clip">{children}</main>
         <CarnivalFooter />
       </body>
     </html>

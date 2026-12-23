@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { motion } from "framer-motion";
 import {
   Download,
   MessageCircle,
@@ -90,8 +91,8 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
     throw new Error("Canvas 2D context unavailable");
   }
 
-  // Outer cream margin
-  ctx.fillStyle = "#FFF8E7";
+  // Outer parchment margin
+  ctx.fillStyle = "#FDF6E7";
   ctx.fillRect(0, 0, width, height);
 
   const cardX = 36;
@@ -100,8 +101,8 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   const cardH = height - 72;
   const stubX = cardX + Math.round(cardW * 0.68);
 
-  // Hard ink drop shadow
-  ctx.fillStyle = "#231815";
+  // Hard Midnight Navy drop shadow
+  ctx.fillStyle = "#1A2238";
   drawRoundedRect(ctx, cardX + 12, cardY + 12, cardW, cardH, 32);
   ctx.fill();
 
@@ -110,51 +111,50 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
   ctx.fill();
 
-  // Clip inside rounded card
   ctx.save();
   drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
   ctx.clip();
 
   // Top crimson banner
   const headerH = 112;
-  ctx.fillStyle = "#B22222";
+  ctx.fillStyle = "#C82333";
   ctx.fillRect(cardX, cardY, cardW, headerH);
 
   // Header bottom border
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.fillRect(cardX, cardY + headerH - 4, cardW, 4);
 
   // Header title
-  ctx.fillStyle = "#FFF8E7";
+  ctx.fillStyle = "#FDF6E7";
   ctx.font = 'bold 44px "Rye", Georgia, serif';
   ctx.textBaseline = "middle";
   ctx.fillText(CARNIVAL_INFO.title.toUpperCase(), cardX + 44, cardY + headerH / 2);
 
-  // "ADMIT ONE" gold pill
+  // "ADMIT ONE" marigold pill
   const pillW = 190;
   const pillH = 48;
   const pillX = cardX + cardW - pillW - 40;
   const pillY = cardY + (headerH - pillH) / 2;
-  ctx.fillStyle = "#E6A817";
+  ctx.fillStyle = "#E8A838";
   drawRoundedRect(ctx, pillX, pillY, pillW, pillH, 24);
   ctx.fill();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = "#231815";
+  ctx.strokeStyle = "#1A2238";
   ctx.stroke();
 
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = '800 20px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.textAlign = "center";
   ctx.fillText("ADMIT ONE", pillX + pillW / 2, pillY + pillH / 2 + 1);
   ctx.textAlign = "left";
 
   // Right gold stub background
-  ctx.fillStyle = "#E6A817";
+  ctx.fillStyle = "#E8A838";
   ctx.fillRect(stubX, cardY + headerH, cardX + cardW - stubX, cardH - headerH);
 
   // Dashed vertical divider
   ctx.save();
-  ctx.strokeStyle = "#231815";
+  ctx.strokeStyle = "#1A2238";
   ctx.lineWidth = 4;
   ctx.setLineDash([12, 10]);
   ctx.beginPath();
@@ -167,18 +167,15 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   const bodyX = cardX + 44;
   const bodyMaxW = stubX - bodyX - 40;
 
-  // Guest Artist label
-  ctx.fillStyle = "#B22222";
+  ctx.fillStyle = "#C82333";
   ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
-  ctx.fillText("GUEST ARTIST", bodyX, cardY + headerH + 44);
+  ctx.fillText("CRAFT CARNIVAL PASS • GUEST ARTIST", bodyX, cardY + headerH + 44);
 
-  // Attendee Name
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = 'bold 46px "Rye", Georgia, serif';
   ctx.fillText(ticket.name, bodyX, cardY + headerH + 92, bodyMaxW);
 
-  // Age & Contact
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = '700 22px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText(
     `Age: ${ticket.age} yrs   •   Contact: ${ticket.contact}`,
@@ -187,9 +184,8 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
     bodyMaxW
   );
 
-  // Divider line
   ctx.save();
-  ctx.strokeStyle = "rgba(35, 24, 21, 0.25)";
+  ctx.strokeStyle = "rgba(26, 34, 56, 0.25)";
   ctx.lineWidth = 2;
   ctx.setLineDash([8, 6]);
   ctx.beginPath();
@@ -198,12 +194,10 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   ctx.stroke();
   ctx.restore();
 
-  // Selected Craft Booths
-  ctx.fillStyle = "#B22222";
+  ctx.fillStyle = "#C82333";
   ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText("SELECTED CRAFT BOOTHS", bodyX, cardY + headerH + 206);
 
-  // Draw craft pills wrapping across lines
   let chipX = bodyX;
   let chipY = cardY + headerH + 230;
   ctx.font = '700 19px "Plus Jakarta Sans", Arial, sans-serif';
@@ -219,21 +213,20 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
       chipY += 54;
     }
 
-    ctx.fillStyle = "#F5E6C4";
+    ctx.fillStyle = "#FDF6E7";
     drawRoundedRect(ctx, chipX, chipY, chipW, chipH, 21);
     ctx.fill();
     ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#231815";
+    ctx.strokeStyle = "#1A2238";
     ctx.stroke();
 
-    ctx.fillStyle = "#231815";
+    ctx.fillStyle = "#1A2238";
     ctx.fillText(label, chipX + 17, chipY + chipH / 2 + 1);
     chipX += chipW + 14;
   }
 
-  // Schedule & Venue at bottom of left body
   const footerY = cardY + cardH - 104;
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = '700 20px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText(
     `Dates: ${CARNIVAL_INFO.dates}   •   Time: ${CARNIVAL_INFO.time}`,
@@ -254,16 +247,15 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   const stubCenterX = stubX + (cardX + cardW - stubX) / 2;
   ctx.textAlign = "center";
 
-  ctx.fillStyle = "rgba(35, 24, 21, 0.78)";
+  ctx.fillStyle = "rgba(26, 34, 56, 0.78)";
   ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText("TICKET NO.", stubCenterX, cardY + headerH + 74);
 
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = 'bold 42px "Rye", Georgia, serif';
   ctx.fillText(ticket.ticket_code, stubCenterX, cardY + headerH + 122);
 
-  // Fee box lines
-  ctx.strokeStyle = "rgba(35, 24, 21, 0.35)";
+  ctx.strokeStyle = "rgba(26, 34, 56, 0.35)";
   ctx.lineWidth = 2.5;
   ctx.beginPath();
   ctx.moveTo(stubX + 44, cardY + headerH + 185);
@@ -272,15 +264,15 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   ctx.lineTo(cardX + cardW - 44, cardY + headerH + 315);
   ctx.stroke();
 
-  ctx.fillStyle = "rgba(35, 24, 21, 0.78)";
+  ctx.fillStyle = "rgba(26, 34, 56, 0.78)";
   ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText("WORKSHOP FEE", stubCenterX, cardY + headerH + 225);
 
-  ctx.fillStyle = "#B22222";
+  ctx.fillStyle = "#C82333";
   ctx.font = 'bold 38px "Rye", Georgia, serif';
   ctx.fillText(CARNIVAL_INFO.price, stubCenterX, cardY + headerH + 275);
 
-  ctx.fillStyle = "#231815";
+  ctx.fillStyle = "#1A2238";
   ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
   ctx.fillText("Hosted by", stubCenterX, cardY + headerH + 385);
   ctx.font = '800 18px "Plus Jakarta Sans", Arial, sans-serif';
@@ -291,7 +283,7 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
 
   // Outer crisp border
   ctx.lineWidth = 6;
-  ctx.strokeStyle = "#231815";
+  ctx.strokeStyle = "#1A2238";
   drawRoundedRect(ctx, cardX, cardY, cardW, cardH, 32);
   ctx.stroke();
 
@@ -333,33 +325,38 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
   )}`;
 
   return (
-    <div className="space-y-6">
+    <motion.div
+      initial={{ opacity: 0, y: 28, scale: 0.96 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ type: "spring", stiffness: 240, damping: 20 }}
+      className="space-y-6"
+    >
       <div className="text-center space-y-2">
-        <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-full bg-[#1F6E78] text-[#FFF8E7] border-2 border-[#231815] text-xs font-extrabold uppercase tracking-widest">
-          <CheckCircle2 className="w-4 h-4 text-[#F7CA4D]" />
+        <span className="inline-flex items-center gap-1.5 px-4 py-1 rounded-md bg-[#2A7B76] text-[#FDF6E7] border-2 border-[#1A2238] text-xs font-extrabold uppercase tracking-widest shadow-[3px_3px_0_#1A2238]">
+          <CheckCircle2 className="w-4 h-4 text-[#E8A838]" />
           Seat Reserved &amp; Saved
         </span>
-        <h2 className="font-display text-3xl sm:text-4xl text-[#B22222]">
-          Your Official Carnival Ticket!
+        <h2 className="font-display text-3xl sm:text-4xl text-[#C82333]">
+          Your Craft Carnival Pass!
         </h2>
-        <p className="text-sm text-[#231815]/80">
+        <p className="text-sm text-[#1A2238]/80">
           Download your ticket as an image and send your registration on
           WhatsApp to confirm.
         </p>
       </div>
 
-      {/* ON-SCREEN TICKET CARD */}
+      {/* ON-SCREEN PERFORATED TICKET PASS */}
       <div className="p-2 sm:p-4 flex justify-center">
-        <div className="w-full max-w-2xl rounded-3xl border-[4px] border-[#231815] bg-[#FFF8E7] shadow-[8px_8px_0_#231815] overflow-hidden">
+        <div className="w-full max-w-2xl rounded-3xl border-[4px] border-[#1A2238] bg-[#FDF6E7] shadow-[8px_8px_0_#1A2238] overflow-hidden relative">
           {/* Ticket Top Awning */}
-          <div className="bg-[#B22222] text-[#FFF8E7] px-6 py-4 border-b-[3px] border-[#231815] flex flex-wrap items-center justify-between gap-2">
+          <div className="bg-[#C82333] text-[#FDF6E7] px-6 py-4 border-b-[3px] border-[#1A2238] flex flex-wrap items-center justify-between gap-2">
             <div className="flex items-center gap-2">
-              <Sparkles className="w-5 h-5 text-[#F7CA4D]" />
+              <Sparkles className="w-5 h-5 text-[#E8A838]" />
               <span className="font-display text-xl sm:text-2xl tracking-wide">
                 {CARNIVAL_INFO.title}
               </span>
             </div>
-            <span className="px-3 py-1 rounded-full bg-[#E6A817] text-[#231815] border-2 border-[#231815] text-xs font-extrabold uppercase tracking-wider">
+            <span className="px-3 py-1 rounded-md bg-[#E8A838] text-[#1A2238] border-2 border-[#1A2238] text-xs font-extrabold uppercase tracking-wider">
               ADMIT ONE
             </span>
           </div>
@@ -367,20 +364,20 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
           <div className="grid grid-cols-1 md:grid-cols-12">
             {/* Main Ticket Body */}
             <div className="md:col-span-8 p-6 space-y-5 bg-[#FFFDF7]">
-              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-dashed border-[#231815]/25 pb-4">
+              <div className="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-dashed border-[#1A2238]/25 pb-4">
                 <div>
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B22222] block">
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#C82333] block">
                     Guest Artist
                   </span>
-                  <h3 className="font-display text-2xl sm:text-3xl text-[#231815]">
+                  <h3 className="font-display text-2xl sm:text-3xl text-[#1A2238]">
                     {ticket.name}
                   </h3>
                 </div>
                 <div className="text-right">
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#231815]/60 block">
+                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#1A2238]/60 block">
                     Age / Contact
                   </span>
-                  <p className="text-sm font-bold text-[#231815]">
+                  <p className="text-sm font-bold text-[#1A2238]">
                     {ticket.age} yrs • {ticket.contact}
                   </p>
                 </div>
@@ -388,14 +385,14 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
 
               {/* Selected Crafts */}
               <div>
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#B22222] block mb-2">
+                <span className="text-[11px] font-extrabold uppercase tracking-widest text-[#C82333] block mb-2">
                   Selected Craft Booths
                 </span>
                 <div className="flex flex-wrap gap-2">
                   {ticket.interests.map((craft) => (
                     <span
                       key={craft}
-                      className="px-3 py-1 rounded-full bg-[#F5E6C4] border-2 border-[#231815] text-xs font-extrabold text-[#231815]"
+                      className="px-3 py-1 rounded-full bg-[#FDF6E7] border-2 border-[#1A2238] text-xs font-extrabold text-[#1A2238]"
                     >
                       ★ {craft}
                     </span>
@@ -404,43 +401,43 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
               </div>
 
               {/* Schedule & Venue */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#231815]/85">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs font-semibold text-[#1A2238]/85">
                 <p className="flex items-center gap-2">
-                  <Calendar className="w-4 h-4 text-[#B22222] shrink-0" />
+                  <Calendar className="w-4 h-4 text-[#C82333] shrink-0" />
                   <span>{CARNIVAL_INFO.dates}</span>
                 </p>
                 <p className="flex items-center gap-2">
-                  <Clock className="w-4 h-4 text-[#B22222] shrink-0" />
+                  <Clock className="w-4 h-4 text-[#C82333] shrink-0" />
                   <span>{CARNIVAL_INFO.time}</span>
                 </p>
                 <p className="flex items-start gap-2 sm:col-span-2">
-                  <MapPin className="w-4 h-4 text-[#B22222] shrink-0 mt-0.5" />
+                  <MapPin className="w-4 h-4 text-[#C82333] shrink-0 mt-0.5" />
                   <span>{CARNIVAL_INFO.location}</span>
                 </p>
               </div>
             </div>
 
             {/* Perforated Right Stub */}
-            <div className="md:col-span-4 bg-[#E6A817] p-6 border-t-[3px] md:border-t-0 md:border-l-[3px] border-dashed border-[#231815] flex flex-col items-center justify-between text-center gap-4">
+            <div className="md:col-span-4 bg-[#E8A838] p-6 border-t-[3px] md:border-t-0 md:border-l-[3px] border-dashed border-[#1A2238] flex flex-col items-center justify-between text-center gap-4">
               <div>
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#231815]/75 block">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1A2238]/75 block">
                   Ticket No.
                 </span>
-                <span className="font-display text-2xl text-[#231815] tracking-wider">
+                <span className="font-display text-2xl text-[#1A2238] tracking-wider">
                   {ticket.ticket_code}
                 </span>
               </div>
 
-              <div className="w-full border-y-2 border-[#231815]/30 py-3 space-y-1">
-                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#231815]/75 block">
+              <div className="w-full border-y-2 border-[#1A2238]/30 py-3 space-y-1">
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1A2238]/75 block">
                   Workshop Fee
                 </span>
-                <span className="font-display text-xl text-[#B22222]">
+                <span className="font-display text-xl text-[#C82333]">
                   {CARNIVAL_INFO.price}
                 </span>
               </div>
 
-              <div className="text-[11px] font-bold text-[#231815]/85 leading-tight">
+              <div className="text-[11px] font-bold text-[#1A2238]/85 leading-tight">
                 Hosted by
                 <br />
                 {CARNIVAL_INFO.hosts}
@@ -456,7 +453,7 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
           type="button"
           onClick={handleDownloadPng}
           disabled={downloading}
-          className="carnival-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#E6A817] text-[#231815] font-extrabold text-sm sm:text-base cursor-pointer disabled:opacity-60"
+          className="ticket-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#E8A838] text-[#1A2238] font-extrabold text-sm sm:text-base cursor-pointer disabled:opacity-60"
         >
           <Download className="w-5 h-5" />
           <span>
@@ -468,21 +465,21 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
           href={whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="carnival-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-[#1F6E78] text-[#FFF8E7] font-extrabold text-sm sm:text-base"
+          className="ticket-btn inline-flex items-center gap-2.5 px-6 py-3.5 rounded-xl bg-[#2A7B76] text-[#FDF6E7] font-extrabold text-sm sm:text-base"
         >
-          <MessageCircle className="w-5 h-5 text-[#F7CA4D]" />
+          <MessageCircle className="w-5 h-5 text-[#E8A838]" />
           <span>Send via WhatsApp</span>
         </a>
 
         <button
           type="button"
           onClick={onReset}
-          className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 border-[#231815] bg-[#FFFDF7] text-sm font-bold hover:bg-[#F5E6C4] transition-colors cursor-pointer"
+          className="inline-flex items-center gap-2 px-5 py-3 rounded-xl border-2 border-[#1A2238] bg-[#FFFDF7] text-sm font-bold hover:bg-[#FDF6E7] transition-colors cursor-pointer"
         >
           <RotateCcw className="w-4 h-4" />
           <span>Register Another</span>
         </button>
       </div>
-    </div>
+    </motion.div>
   );
 }

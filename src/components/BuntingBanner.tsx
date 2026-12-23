@@ -1,17 +1,17 @@
 export function BuntingBanner() {
-  const colors = ["#B22222", "#E6A817", "#1F6E78", "#FFF8E7", "#B22222", "#E6A817", "#1F6E78", "#FFF8E7"];
+  const colors = ["#C82333", "#E8A838", "#2A7B76", "#FDF6E7", "#C82333", "#E8A838", "#2A7B76", "#FDF6E7"];
   return (
-    <div className="w-full overflow-hidden py-3 select-none" aria-hidden="true">
+    <div className="w-full overflow-hidden py-2 select-none bunting-sway" aria-hidden="true">
       <svg
-        viewBox="0 0 800 44"
-        className="w-full h-9 sm:h-11 max-w-6xl mx-auto"
+        viewBox="0 0 800 48"
+        className="w-full h-10 sm:h-12 max-w-6xl mx-auto"
         preserveAspectRatio="none"
       >
         <path
-          d="M0,4 Q200,18 400,6 Q600,18 800,4"
+          d="M0,4 Q200,20 400,6 Q600,20 800,4"
           fill="none"
-          stroke="#231815"
-          strokeWidth="3"
+          stroke="#1A2238"
+          strokeWidth="3.5"
         />
         {Array.from({ length: 16 }).map((_, i) => {
           const x = i * 50 + 6;
@@ -19,10 +19,10 @@ export function BuntingBanner() {
           return (
             <polygon
               key={i}
-              points={`${x},8 ${x + 38},8 ${x + 19},38`}
+              points={`${x},8 ${x + 38},8 ${x + 19},40`}
               fill={color}
-              stroke="#231815"
-              strokeWidth="2.5"
+              stroke="#1A2238"
+              strokeWidth="2.8"
               strokeLinejoin="round"
             />
           );
