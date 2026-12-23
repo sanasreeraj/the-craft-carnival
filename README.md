@@ -1,36 +1,99 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 🎪 The Craft Carnival
 
-## Getting Started
+> *Step right up!* A 7-day Vintage Fairground Art & Craft Workshop website and ticket-booth registration system.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## 🎟️ About The Workshop
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Detail | Info |
+| :--- | :--- |
+| **Event** | The Craft Carnival |
+| **Dates** | 25 Dec – 31 Dec |
+| **Time** | 03:00 – 06:00 PM |
+| **Hosts** | Potnuru Krutika & Tangudu Tanisha |
+| **Venue** | Maharani Peta, Jeypore - 764001 |
+| **Ages** | 12+ |
+| **Price** | TBD |
+| **Contact** | +91 9438765520 |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## 🎨 Inside The Big Top (4 Craft Booths)
 
-## Learn More
+1. **Booth 01 — Old English Calligraphy**  
+   Traditional blackletter penmanship with broad-edge nibs, ink, and ornamental flourishes.
+2. **Booth 02 — Metal Embossing**  
+   Tracing and pressing metal or foil sheets into raised 3D relief medallions and art.
+3. **Booth 03 — Gouache Art**  
+   Velvety, opaque matte water-based painting and rich color layering on textured paper.
+4. **Booth 04 — Paper-Cut Illustrations**  
+   Hand-cut layered paper silhouettes and dimensional shadowbox scenes.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## ✨ Features
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- **Vintage Fairground Aesthetic:** Crimson, parchment cream, and mustard gold palette with striped tent awnings, pulsing marquee bulbs, bunting dividers, and carnival stickers.
+- **Ticket Booth (`/apply`):** Registration form for Name, Age (`12+`), Contact, and multi-select Craft Booths.
+- **Neon Postgres Persistence:** Registrations are stored in Neon Postgres with a unique `TCC-XXXX` ticket code.
+- **Downloadable Carnival Ticket:** Generates a personalized **Admit One** ticket that attendees can download as a PNG image.
+- **WhatsApp Confirmation:** One-click pre-filled WhatsApp message to confirm registration.
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## 🛠️ Tech Stack
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- **Framework:** Next.js 16 (App Router, TypeScript)
+- **Styling:** Tailwind CSS v4 + Google Fonts (`Rye`, `Playfair Display`, `Plus Jakarta Sans`)
+- **Animations & Export:** Framer Motion, `canvas-confetti`, `html-to-image`, Lucide Icons
+- **Database:** Neon Serverless Postgres (`@neondatabase/serverless`)
+
+---
+
+## 🚀 Local Setup
+
+1. **Install dependencies:**
+   ```bash
+   npm install
+   ```
+
+2. **Configure environment variables:**  
+   Copy `.env.example` to `.env.local` and set your Neon Postgres connection string:
+   ```bash
+   cp .env.example .env.local
+   ```
+   ```env
+   DATABASE_URL="postgresql://USER:PASSWORD@HOST/neondb?sslmode=require"
+   ```
+
+3. **Create the database table (if starting fresh):**
+   ```sql
+   CREATE TABLE IF NOT EXISTS registrations (
+     id SERIAL PRIMARY KEY,
+     ticket_code VARCHAR(20) NOT NULL UNIQUE,
+     name VARCHAR(120) NOT NULL,
+     age INTEGER NOT NULL CHECK (age >= 12 AND age <= 120),
+     contact VARCHAR(40) NOT NULL,
+     interests TEXT[] NOT NULL,
+     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+   );
+   ```
+
+4. **Start the development server:**
+   ```bash
+   npm run dev
+   ```
+   Visit `http://localhost:3000` (and `http://localhost:3000/apply`).
+
+---
+
+## ▲ Deploying to Vercel
+
+1. Push this repository to GitHub.
+2. Import the project in **Vercel**.
+3. Under **Project Settings → Environment Variables**, add:
+   - **Name:** `DATABASE_URL`
+   - **Value:** Your Neon Postgres connection string (e.g. from the Neon Console)
+   - **Environments:** Production, Preview, Development
+4. Click **Deploy** — Vercel will build and serve both `/` and `/apply` along with `/api/apply`.

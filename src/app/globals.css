@@ -1,26 +1,118 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-display);
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --carnival-cream: #FFF8E7;
+  --carnival-parchment: #F5E6C4;
+  --carnival-crimson: #B22222;
+  --carnival-crimson-dark: #8B1515;
+  --carnival-gold: #E6A817;
+  --carnival-gold-light: #F7CA4D;
+  --carnival-teal: #1F6E78;
+  --carnival-ink: #231815;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: var(--carnival-cream);
+  background-image:
+    radial-gradient(circle at 18% 12%, rgba(230, 168, 23, 0.14) 0%, transparent 45%),
+    radial-gradient(circle at 85% 28%, rgba(178, 34, 34, 0.08) 0%, transparent 42%),
+    radial-gradient(#23181512 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px;
+  color: var(--carnival-ink);
+  font-family: var(--font-sans), sans-serif;
+}
+
+.font-display {
+  font-family: var(--font-display), serif;
+}
+
+.font-serif-vintage {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+/* Vintage Tent Awning Stripes */
+.carnival-stripes {
+  background: repeating-linear-gradient(
+    90deg,
+    #B22222 0px,
+    #B22222 32px,
+    #FFF8E7 32px,
+    #FFF8E7 64px
+  );
+}
+
+.carnival-stripes-thin {
+  background: repeating-linear-gradient(
+    90deg,
+    #B22222 0px,
+    #B22222 18px,
+    #E6A817 18px,
+    #E6A817 22px,
+    #FFF8E7 22px,
+    #FFF8E7 40px,
+    #E6A817 40px,
+    #E6A817 44px
+  );
+}
+
+/* Scalloped Tent Valance Edge */
+.carnival-scallop {
+  background-image: radial-gradient(circle at 16px 0, #FFF8E7 16px, transparent 17px);
+  background-size: 32px 18px;
+  background-repeat: repeat-x;
+}
+
+/* Hard Vintage Print Shadow */
+.carnival-card {
+  background-color: #FFFDF7;
+  border: 3px solid #231815;
+  box-shadow: 6px 6px 0px #231815;
+}
+
+.carnival-card-gold {
+  background-color: #FFFDF7;
+  border: 3px solid #231815;
+  box-shadow: 6px 6px 0px #B22222;
+}
+
+.carnival-btn {
+  border: 3px solid #231815;
+  box-shadow: 4px 4px 0px #231815;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.carnival-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #231815;
+}
+
+.carnival-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #231815;
+}
+
+/* Marquee Lightbulb Shimmer */
+@keyframes marqueePulse {
+  0%, 100% {
+    opacity: 1;
+    box-shadow: 0 0 10px 2px rgba(247, 202, 77, 0.9);
+  }
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 3px 0px rgba(247, 202, 77, 0.3);
+  }
+}
+
+.marquee-bulb {
+  animation: marqueePulse 1.6s infinite ease-in-out;
+}
+
+.marquee-bulb-alt {
+  animation: marqueePulse 1.6s infinite ease-in-out 0.8s;
 }
