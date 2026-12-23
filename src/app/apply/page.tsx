@@ -278,7 +278,7 @@ function ApplyFormInner() {
                 >
                   {interests.length === CRAFT_BOOTHS.length
                     ? "Clear All Passes"
-                    : "Stamp All 4 Passes"}
+                    : "Stamp All 3 Passes"}
                 </button>
               </div>
 
@@ -337,14 +337,25 @@ function ApplyFormInner() {
               </div>
             </div>
 
-            {/* Perforated Tear Footer + Submit */}
+            {/* Perforated Tear Footer + Live Total + Submit */}
             <div className="pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t-[3px] border-dashed border-[#1A2238]/30">
-              <p className="text-xs text-[#1A2238]/80 font-semibold flex items-center gap-1.5">
-                <Sparkles className="w-4 h-4 text-[#C82333] shrink-0" />
-                <span>
-                  Tear stub to reveal &amp; download your Craft Carnival Pass!
-                </span>
-              </p>
+              <div className="space-y-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-[#E8A838]/30 border-2 border-[#1A2238] text-xs font-extrabold text-[#1A2238]">
+                  <span>Total Fee:</span>
+                  <span className="text-sm text-[#C82333]">
+                    ₹{(interests.length * CARNIVAL_INFO.pricePerCraft).toLocaleString("en-IN")}
+                  </span>
+                  <span className="text-[#1A2238]/70 font-bold">
+                    ({interests.length} × ₹{CARNIVAL_INFO.pricePerCraft})
+                  </span>
+                </div>
+                <p className="text-xs text-[#1A2238]/80 font-semibold flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#C82333] shrink-0" />
+                  <span>
+                    Tear stub to reveal &amp; download your Craft Carnival Pass!
+                  </span>
+                </p>
+              </div>
 
               <button
                 type="submit"

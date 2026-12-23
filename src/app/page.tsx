@@ -18,7 +18,7 @@ import {
 import {
   CARNIVAL_INFO,
   CRAFT_BOOTHS,
-  MATERIALS_STATUS,
+  MATERIALS_GROUPS,
 } from "@/lib/carnival-data";
 import { BuntingBanner } from "@/components/BuntingBanner";
 import {
@@ -39,8 +39,6 @@ function BoothCornerSticker({ craftId }: { craftId: string }) {
       return <QuillNibSticker className="w-16 h-16 sm:w-20 sm:h-20" />;
     case "metal-embossing":
       return <FoilSheetSticker className="w-16 h-16 sm:w-20 sm:h-20" />;
-    case "gouache-art":
-      return <GlueBottleSticker className="w-16 h-16 sm:w-20 sm:h-20" />;
     default:
       return <ScissorsSticker className="w-16 h-16 sm:w-20 sm:h-20" />;
   }
@@ -129,8 +127,8 @@ export default function HomePage() {
             </h1>
 
             <p className="font-serif-vintage text-lg sm:text-2xl text-[#1A2238] font-bold max-w-2xl mx-auto mt-4 leading-snug">
-              7 Afternoons of Old English Calligraphy, Metal Embossing, Gouache
-              Art &amp; Paper-Cutting Illustrations!
+              7 Afternoons of Old English Calligraphy, Metal Embossing &amp;
+              Paper-Cutting Illustrations!
             </p>
 
             {/* Hosts & Location Plaque */}
@@ -161,7 +159,7 @@ export default function HomePage() {
                 href="#booths"
                 className="ticket-btn inline-flex items-center gap-2 px-6 py-4 rounded-xl bg-[#E8A838] text-[#1A2238] font-extrabold text-base"
               >
-                <span>Explore 4 Booths</span>
+                <span>Explore 3 Booths</span>
               </Link>
             </div>
           </div>
@@ -249,7 +247,7 @@ export default function HomePage() {
             Step Inside The Big Top
           </span>
           <h2 className="font-display text-3xl sm:text-5xl text-[#1A2238]">
-            4 Craft Booths to Explore
+            3 Craft Booths to Explore
           </h2>
           <p className="font-serif-vintage text-[#1A2238]/80 text-base sm:text-lg">
             Hover or tap any booth to light up its canopy and pop its craft
@@ -257,7 +255,7 @@ export default function HomePage() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {CRAFT_BOOTHS.map((booth, index) => {
             const isLit = hoveredBooth === booth.id;
 
@@ -390,45 +388,57 @@ export default function HomePage() {
                 </p>
               </div>
             </div>
-            <span className="self-start sm:self-auto px-3.5 py-1.5 rounded-md bg-[#FDF6E7] border-2 border-[#1A2238] text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_#1A2238]">
-              List Coming Soon
+            <span className="self-start sm:self-auto px-3.5 py-1.5 rounded-md bg-[#E8A838] text-[#1A2238] border-2 border-[#1A2238] text-xs font-extrabold uppercase tracking-wider shadow-[2px_2px_0_#1A2238]">
+              Complete Supply List
             </span>
           </div>
 
-          <div className="mt-6">
-            {MATERIALS_STATUS.comingSoon ? (
-              <div className="bg-[#FDF6E7] border-2 border-[#1A2238] rounded-2xl p-5 space-y-3">
-                <p className="text-sm sm:text-base text-[#1A2238]/90 leading-relaxed font-medium">
-                  {MATERIALS_STATUS.note}
-                </p>
-                <p className="text-xs font-bold text-[#2A7B76]">
-                  Questions about supplies? Call or WhatsApp us at{" "}
-                  <a
-                    href={`tel:${CARNIVAL_INFO.contactDisplay.replace(
-                      /\s+/g,
-                      ""
-                    )}`}
-                    className="underline text-[#C82333]"
-                  >
-                    {CARNIVAL_INFO.contactDisplay}
-                  </a>
-                  .
-                </p>
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+            {MATERIALS_GROUPS.map((group) => (
+              <div
+                key={group.category}
+                className="bg-[#FDF6E7] border-[2.5px] border-[#1A2238] rounded-2xl overflow-hidden shadow-[4px_4px_0_#1A2238]"
+              >
+                <div
+                  className="px-4 py-2.5 border-b-[2.5px] border-[#1A2238] flex items-center justify-between"
+                  style={{
+                    backgroundColor: group.accentColor,
+                    color:
+                      group.accentColor === "#E8A838" ? "#1A2238" : "#FDF6E7",
+                  }}
+                >
+                  <h3 className="font-display text-lg tracking-wide">
+                    {group.category}
+                  </h3>
+                  <span className="text-[11px] font-extrabold uppercase tracking-wider opacity-90">
+                    {group.items.length} items
+                  </span>
+                </div>
+                <ul className="p-4 space-y-2">
+                  {group.items.map((item) => (
+                    <li
+                      key={`${group.category}-${item}`}
+                      className="flex items-start gap-2.5 text-sm font-semibold text-[#1A2238]"
+                    >
+                      <Star className="w-4 h-4 text-[#C82333] fill-[#E8A838] shrink-0 mt-0.5" />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-            ) : (
-              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {MATERIALS_STATUS.items.map((item) => (
-                  <li
-                    key={item}
-                    className="flex items-center gap-2.5 bg-[#FDF6E7] border-2 border-[#1A2238] rounded-xl px-4 py-2.5 text-sm font-semibold"
-                  >
-                    <Star className="w-4 h-4 text-[#E8A838] fill-[#E8A838] shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+            ))}
           </div>
+
+          <p className="mt-6 text-xs font-bold text-[#2A7B76] text-center">
+            Questions about supplies? Call or WhatsApp us at{" "}
+            <a
+              href={`tel:${CARNIVAL_INFO.contactDisplay.replace(/\s+/g, "")}`}
+              className="underline text-[#C82333]"
+            >
+              {CARNIVAL_INFO.contactDisplay}
+            </a>
+            .
+          </p>
         </div>
       </section>
 

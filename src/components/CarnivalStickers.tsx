@@ -289,35 +289,6 @@ export function BoothRisographArt({ craftId }: { craftId: string }) {
         </svg>
       );
 
-    case "gouache-art":
-      return (
-        <svg viewBox="0 0 360 220" className="w-full h-auto" aria-hidden="true">
-          <rect width="360" height="220" rx="14" fill="#FDF6E7" />
-          <circle cx="245" cy="115" r="76" fill="#E8A838" opacity="0.28" />
-          {/* Painted Cotton Sheet */}
-          <rect x="155" y="24" width="166" height="172" rx="10" fill="#FFFDF7" stroke="#1A2238" strokeWidth="3.5" />
-          <circle cx="238" cy="106" r="48" fill="#2A7B76" stroke="#1A2238" strokeWidth="3" />
-          <polygon
-            points="238,68 247,94 274,94 252,110 260,136 238,120 216,136 224,110 202,94 229,94"
-            fill="#E8A838"
-            stroke="#1A2238"
-            strokeWidth="2.5"
-          />
-          <circle cx="238" cy="106" r="10" fill="#C82333" stroke="#1A2238" strokeWidth="2.5" />
-          {/* Wooden Palette */}
-          <path
-            d="M36,118 C22,74 56,36 112,36 C164,36 190,68 184,112 C178,154 140,178 106,168 C88,162 86,144 68,144 C48,144 46,150 36,118 Z"
-            fill="#E8A838"
-            stroke="#1A2238"
-            strokeWidth="3.5"
-          />
-          <circle cx="68" cy="84" r="14" fill="#C82333" stroke="#1A2238" strokeWidth="2.5" />
-          <circle cx="114" cy="68" r="14" fill="#2A7B76" stroke="#1A2238" strokeWidth="2.5" />
-          <circle cx="148" cy="104" r="14" fill="#FFFDF7" stroke="#1A2238" strokeWidth="2.5" />
-          <circle cx="116" cy="136" r="12" fill="#1A2238" />
-        </svg>
-      );
-
     default:
       // paper-cut-illustrations
       return (

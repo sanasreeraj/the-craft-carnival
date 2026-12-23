@@ -25,7 +25,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "The Craft Carnival | Vintage Fairground Craft Workshop — Jeypore",
   description:
-    "Join Potnuru Krutika & Tangudu Tanisha from 25 Dec – 31 Dec (3–6 PM) at Maharani Peta, Jeypore for Old English Calligraphy, Metal Embossing, Gouache Art & Paper-Cut Illustrations.",
+    "Join Potnuru Krutika & Tangudu Tanisha from 25 Dec – 31 Dec (3–6 PM) at Maharani Peta, Jeypore for Old English Calligraphy, Metal Embossing & Paper-Cut Illustrations.",
 };
 
 export default function RootLayout({

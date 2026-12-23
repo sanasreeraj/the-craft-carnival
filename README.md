@@ -14,20 +14,18 @@
 | **Hosts** | Potnuru Krutika & Tangudu Tanisha |
 | **Venue** | Maharani Peta, Jeypore - 764001 |
 | **Ages** | 12+ |
-| **Price** | TBD |
+| **Price** | ₹500 each |
 | **Contact** | +91 9438765520 |
 
 ---
 
-## 🎨 Inside The Big Top (4 Craft Booths)
+## 🎨 Inside The Big Top (3 Craft Booths)
 
 1. **Booth 01 — Old English Calligraphy**  
    Traditional blackletter penmanship with broad-edge nibs, ink, and ornamental flourishes.
 2. **Booth 02 — Metal Embossing**  
    Tracing and pressing metal or foil sheets into raised 3D relief medallions and art.
-3. **Booth 03 — Gouache Art**  
-   Velvety, opaque matte water-based painting and rich color layering on textured paper.
-4. **Booth 04 — Paper-Cut Illustrations**  
+3. **Booth 03 — Paper-Cut Illustrations**  
    Hand-cut layered paper silhouettes and dimensional shadowbox scenes.
 
 ---

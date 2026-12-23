@@ -20,7 +20,8 @@ export const CARNIVAL_INFO = {
   whatsappNumber: "919438765520",
   location: "Maharani Peta, Jeypore - 764001",
   ages: "12+",
-  price: "TBD",
+  price: "₹500 each",
+  pricePerCraft: 500,
 } as const;
 
 export const CRAFT_BOOTHS: CraftBooth[] = [
@@ -49,20 +50,8 @@ export const CRAFT_BOOTHS: CraftBooth[] = [
     accentColor: "#D97706",
   },
   {
-    id: "gouache-art",
-    boothNumber: "Booth 03",
-    title: "Gouache Art",
-    shortLabel: "Gouache Art",
-    tagline: "Velvety, opaque pigment & rich matte layers",
-    description:
-      "Explore the magic of gouache — an opaque, matte water-based paint loved by vintage poster artists. Learn color mixing, crisp layering, and expressive brushwork on textured cotton paper.",
-    image: "/images/craft-gouache.svg",
-    sticker: "Matte Color",
-    accentColor: "#1F6E78",
-  },
-  {
     id: "paper-cut-illustrations",
-    boothNumber: "Booth 04",
+    boothNumber: "Booth 03",
     title: "Paper-Cut Illustrations",
     shortLabel: "Illustrations (Paper Cutting)",
     tagline: "Layered silhouettes & dimensional paper scenes",
@@ -74,8 +63,53 @@ export const CRAFT_BOOTHS: CraftBooth[] = [
   },
 ];
 
-export const MATERIALS_STATUS = {
-  comingSoon: true,
-  note: "Our complete, booth-by-booth materials checklist is being finalized by Potnuru Krutika & Tangudu Tanisha and will be shared with all registered participants before 25 Dec!",
-  items: [] as string[],
-};
+export interface MaterialGroup {
+  category: string;
+  accentColor: string;
+  items: string[];
+}
+
+export const MATERIALS_GROUPS: MaterialGroup[] = [
+  {
+    category: "Metal Embossing",
+    accentColor: "#E8A838",
+    items: [
+      "Aluminium sheets",
+      "Embossing tools",
+      "Foam mats",
+      "Tracing designs",
+    ],
+  },
+  {
+    category: "Old-School Calligraphy",
+    accentColor: "#C82333",
+    items: ["Dip pens and nibs", "Calligraphy ink", "Practice sheets"],
+  },
+  {
+    category: "Doodling",
+    accentColor: "#2A7B76",
+    items: [
+      "A4 drawing sheets",
+      "Black fineliner pens",
+      "Alcohol markers",
+      "Poster colours",
+      "Acrylic paints (optional)",
+      "Colour pencils",
+      "Black markers",
+      "Pencils and erasers",
+      "Ruler",
+    ],
+  },
+  {
+    category: "Common Materials",
+    accentColor: "#1A2238",
+    items: [
+      "Pencils and erasers",
+      "Scissors and glue",
+      "Masking tape",
+      "Water containers",
+      "Tissues",
+      "Table covers and aprons",
+    ],
+  },
+];

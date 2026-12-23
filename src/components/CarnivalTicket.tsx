@@ -264,13 +264,24 @@ async function renderTicketToPng(ticket: TicketData): Promise<string> {
   ctx.lineTo(cardX + cardW - 44, cardY + headerH + 315);
   ctx.stroke();
 
+  const totalFee = ticket.interests.length * CARNIVAL_INFO.pricePerCraft;
+  const formattedTotal = `₹${totalFee.toLocaleString("en-IN")}`;
+
   ctx.fillStyle = "rgba(26, 34, 56, 0.78)";
   ctx.font = '800 16px "Plus Jakarta Sans", Arial, sans-serif';
-  ctx.fillText("WORKSHOP FEE", stubCenterX, cardY + headerH + 225);
+  ctx.fillText("TOTAL FEE", stubCenterX, cardY + headerH + 216);
 
   ctx.fillStyle = "#C82333";
-  ctx.font = 'bold 38px "Rye", Georgia, serif';
-  ctx.fillText(CARNIVAL_INFO.price, stubCenterX, cardY + headerH + 275);
+  ctx.font = 'bold 40px "Rye", Georgia, serif';
+  ctx.fillText(formattedTotal, stubCenterX, cardY + headerH + 264);
+
+  ctx.fillStyle = "rgba(26, 34, 56, 0.75)";
+  ctx.font = '700 15px "Plus Jakarta Sans", Arial, sans-serif';
+  ctx.fillText(
+    `(${ticket.interests.length} × ₹${CARNIVAL_INFO.pricePerCraft})`,
+    stubCenterX,
+    cardY + headerH + 298
+  );
 
   ctx.fillStyle = "#1A2238";
   ctx.font = '700 18px "Plus Jakarta Sans", Arial, sans-serif';
@@ -309,6 +320,9 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
     }
   };
 
+  const totalFee = ticket.interests.length * CARNIVAL_INFO.pricePerCraft;
+  const formattedTotal = `₹${totalFee.toLocaleString("en-IN")}`;
+
   const whatsappMessage = [
     `*The Craft Carnival — Registration*`,
     `*Ticket Code:* ${ticket.ticket_code}`,
@@ -316,6 +330,7 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
     `*Age:* ${ticket.age}`,
     `*Contact:* ${ticket.contact}`,
     `*Interested In:* ${ticket.interests.join(", ")}`,
+    `*Total Fee:* ${formattedTotal} (${ticket.interests.length} x ₹${CARNIVAL_INFO.pricePerCraft})`,
     `*Dates:* ${CARNIVAL_INFO.dates} (${CARNIVAL_INFO.time})`,
     `*Venue:* ${CARNIVAL_INFO.location}`,
   ].join("\n");
@@ -430,10 +445,13 @@ export function CarnivalTicket({ ticket, onReset }: CarnivalTicketProps) {
 
               <div className="w-full border-y-2 border-[#1A2238]/30 py-3 space-y-1">
                 <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1A2238]/75 block">
-                  Workshop Fee
+                  Total Fee
                 </span>
-                <span className="font-display text-xl text-[#C82333]">
-                  {CARNIVAL_INFO.price}
+                <span className="font-display text-2xl text-[#C82333] block">
+                  {formattedTotal}
+                </span>
+                <span className="text-[11px] font-bold text-[#1A2238]/75 block">
+                  ({ticket.interests.length} × ₹{CARNIVAL_INFO.pricePerCraft})
                 </span>
               </div>
 
